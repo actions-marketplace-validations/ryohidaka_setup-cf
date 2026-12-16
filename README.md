@@ -9,7 +9,7 @@ Setup Cloudflare CLI (cf)
 
 ```yml
 steps:
-  - uses: ryohidaka/setup-cf@v1
+  - uses: ryohidaka/setup-cf@v0.1.0
     with:
       node-version: 26
 
