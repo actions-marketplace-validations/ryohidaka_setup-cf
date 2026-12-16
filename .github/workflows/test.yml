@@ -31,6 +31,14 @@ jobs:
         shell: bash
         run: cf --version
 
+      - name: Check no Cloudflare credentials are set
+        shell: bash
+        run: |
+          if [[ -n "${CLOUDFLARE_API_TOKEN:-}" || -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
+            echo "::error::Cloudflare credentials are set without the api-token and account-id inputs"
+            exit 1
+          fi
+
   # Runs the action with every input set, and checks that the requested versions are installed.
   inputs:
     strategy:
@@ -40,6 +48,9 @@ jobs:
     env:
       NODE_MAJOR: "24"
       CF_VERSION: "1.1.0"
+      # Dummy credentials: the test only checks that they reach later steps.
+      API_TOKEN: "dummy-api-token"
+      ACCOUNT_ID: "dummy-account-id"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -49,6 +60,20 @@ jobs:
         with:
           node-version: ${{ env.NODE_MAJOR }}
           version: ${{ env.CF_VERSION }}
+          api-token: ${{ env.API_TOKEN }}
+          account-id: ${{ env.ACCOUNT_ID }}
+
+      - name: Check Cloudflare credentials
+        shell: bash
+        run: |
+          if [[ "${CLOUDFLARE_API_TOKEN:-}" != "$API_TOKEN" ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set to the api-token input"
+            exit 1
+          fi
+          if [[ "${CLOUDFLARE_ACCOUNT_ID:-}" != "$ACCOUNT_ID" ]]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID is not set to the account-id input"
+            exit 1
+          fi
 
       - name: Check Node.js version
         shell: bash

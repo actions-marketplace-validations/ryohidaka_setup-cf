@@ -19,6 +19,14 @@ inputs:
     description: "Node.js version to set up for cf"
     required: false
     default: "lts/*"
+  api-token:
+    description: "Cloudflare API token, exported as CLOUDFLARE_API_TOKEN for later steps"
+    required: false
+    default: ""
+  account-id:
+    description: "Cloudflare account ID, exported as CLOUDFLARE_ACCOUNT_ID for later steps"
+    required: false
+    default: ""
 
 runs:
   using: "composite"
@@ -36,3 +44,10 @@ runs:
       env:
         CF_VERSION: ${{ inputs.version }}
       run: bash "$GITHUB_ACTION_PATH/scripts/install-cf.sh"
+
+    - name: Export Cloudflare credentials
+      shell: bash
+      env:
+        CF_API_TOKEN: ${{ inputs.api-token }}
+        CF_ACCOUNT_ID: ${{ inputs.account-id }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/export-credentials.sh"

@@ -8,7 +8,7 @@ Guidance for AI coding agents working in this repository.
 
 ## How the action works
 
-Sets up Node.js with `actions/setup-node`, then installs the [`cf`](https://developers.cloudflare.com/cf/) npm package globally. It does not log in or deploy: callers pass `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through `env:`.
+Sets up Node.js with `actions/setup-node`, then installs the [`cf`](https://developers.cloudflare.com/cf/) npm package globally. When the `api-token` and `account-id` inputs are set, it writes them to `$GITHUB_ENV` as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, so later `cf` commands run logged in. It does not deploy.
 
 ## Layout
 
@@ -16,6 +16,7 @@ Sets up Node.js with `actions/setup-node`, then installs the [`cf`](https://deve
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `action.yml`                                  | Action metadata (inputs, outputs) and its steps                                                                 |
 | `scripts/install-cf.sh`                       | Run by `action.yml`: checks the `version` input and installs cf with npm                                        |
+| `scripts/export-credentials.sh`               | Run by `action.yml`: exports the `api-token` and `account-id` inputs to `$GITHUB_ENV`                           |
 | `.github/workflows/test.yml`                  | Runs the action with `uses: ./` on Ubuntu, macOS and Windows, with default and custom inputs                    |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release |
