@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/ryohidaka/setup-cf/compare/v0.1.0...v0.1.1) (2026-12-16)
+
+
+### Features
+
+* export cloudflare credentials with api-token and account-id inputs ([8baba86](https://github.com/ryohidaka/setup-cf/commit/8baba8684f09fe3fe538f8bf7be99a2cee2e95c1))
+
 ## 0.1.0 (2026-12-16)
 
 
