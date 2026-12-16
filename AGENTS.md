@@ -6,12 +6,17 @@ Guidance for AI coding agents working in this repository.
 
 `ryohidaka/setup-cf`, a GitHub [composite action](https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action): Setup Cloudflare CLI (cf)
 
+## How the action works
+
+Sets up Node.js with `actions/setup-node`, then installs the [`cf`](https://developers.cloudflare.com/cf/) npm package globally. It does not log in or deploy: callers pass `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through `env:`.
+
 ## Layout
 
 | Path                                          | Purpose                                                                                                         |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `action.yml`                                  | Action metadata (inputs, outputs) and its steps                                                                 |
-| `.github/workflows/test.yml`                  | Runs the action with `uses: ./` on Ubuntu, macOS and Windows                                                    |
+| `scripts/install-cf.sh`                       | Run by `action.yml`: checks the `version` input and installs cf with npm                                        |
+| `.github/workflows/test.yml`                  | Runs the action with `uses: ./` on Ubuntu, macOS and Windows, with default and custom inputs                    |
 | `.github/workflows/lint.yml`                  | Runs `hk check --all` with the tools from `mise.toml`                                                           |
 | `.github/workflows/release.yml`               | Run by hand: computes the next version with git-cliff, updates `CHANGELOG.md`, tags and creates a draft release |
 | `.github/workflows/bump-uses.yml`             | On release publish, updates the version in the README usage example to the latest published release             |

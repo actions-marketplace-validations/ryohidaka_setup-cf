@@ -12,10 +12,16 @@ steps:
   - uses: ryohidaka/setup-cf@v1
     with:
       node-version: 26
+
+  - run: cf deploy
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 ```
 
 ## Inputs
 
-| Input          | Description                      | Required | Default |
-| -------------- | -------------------------------- | -------- | ------- |
-| `node-version` | Node.js version to set up for cf |          | `lts/*` |
+| Input          | Description                      | Required | Default  |
+| -------------- | -------------------------------- | -------- | -------- |
+| `version`      | Version of cf to install         |          | `latest` |
+| `node-version` | Node.js version to set up for cf |          | `lts/*`  |

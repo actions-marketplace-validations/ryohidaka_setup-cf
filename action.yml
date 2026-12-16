@@ -11,6 +11,10 @@ branding:
   icon: send
 
 inputs:
+  version:
+    description: "Version of cf to install"
+    required: false
+    default: "latest"
   node-version:
     description: "Node.js version to set up for cf"
     required: false
@@ -26,3 +30,9 @@ runs:
         # setup-node enables caching on its own when the caller's package.json has a packageManager field.
         # This action only needs Node.js itself, so leave dependency caching to the caller.
         package-manager-cache: false
+
+    - name: Install cf
+      shell: bash
+      env:
+        CF_VERSION: ${{ inputs.version }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/install-cf.sh"

@@ -27,6 +27,10 @@ jobs:
         shell: bash
         run: node --version
 
+      - name: Check cf
+        shell: bash
+        run: cf --version
+
   # Runs the action with every input set, and checks that the requested versions are installed.
   inputs:
     strategy:
@@ -35,6 +39,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       NODE_MAJOR: "24"
+      CF_VERSION: "1.1.0"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -43,6 +48,7 @@ jobs:
         uses: "./"
         with:
           node-version: ${{ env.NODE_MAJOR }}
+          version: ${{ env.CF_VERSION }}
 
       - name: Check Node.js version
         shell: bash
@@ -51,5 +57,63 @@ jobs:
           echo "node --version: $actual"
           if [[ "$actual" != "v$NODE_MAJOR".* ]]; then
             echo "::error::Expected Node.js $NODE_MAJOR.x, got $actual"
+            exit 1
+          fi
+
+      - name: Check cf version
+        shell: bash
+        run: |
+          actual="$(cf --version)"
+          echo "cf --version: $actual"
+          if [[ "$actual" != *"$CF_VERSION"* ]]; then
+            echo "::error::Expected cf $CF_VERSION, got $actual"
+            exit 1
+          fi
+
+  # Checks that the action installs a prerelease version.
+  prerelease:
+    runs-on: ubuntu-latest
+    env:
+      CF_VERSION: "1.0.0-rc.9"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run test action
+        uses: "./"
+        with:
+          version: ${{ env.CF_VERSION }}
+
+      - name: Check cf version
+        shell: bash
+        run: |
+          actual="$(cf --version)"
+          echo "cf --version: $actual"
+          if [[ "$actual" != *"$CF_VERSION"* ]]; then
+            echo "::error::Expected cf $CF_VERSION, got $actual"
+            exit 1
+          fi
+
+  # Checks that the action rejects a version that is not a plain version.
+  invalid-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run test action
+        id: setup
+        continue-on-error: true
+        uses: "./"
+        with:
+          version: "npm:other-package"
+
+      - name: Check the action failed
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.setup.outcome }}
+        run: |
+          if [[ "$OUTCOME" != "failure" ]]; then
+            echo "::error::Expected the action to fail, got $OUTCOME"
             exit 1
           fi
