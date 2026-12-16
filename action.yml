@@ -7,8 +7,8 @@ author: "ryohidaka"
 description: "Setup Cloudflare CLI (cf)"
 
 branding:
-  color: green
-  icon: send
+  color: orange
+  icon: cloud
 
 inputs:
   version:
