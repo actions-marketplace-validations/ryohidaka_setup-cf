@@ -1,6 +1,6 @@
 # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
 
-name: "setup-cf"
+name: "setup-cloudflare"
 
 author: "ryohidaka"
 
