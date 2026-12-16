@@ -9,7 +9,7 @@ Setup Cloudflare CLI (cf)
 
 ```yml
 steps:
-  - uses: ryohidaka/setup-cf@v0.1.0
+  - uses: ryohidaka/setup-cf@v0.1.1
     with:
       api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
