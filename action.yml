@@ -1,10 +1,10 @@
 # https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
 
-name: "%DISPLAY_NAME%"
+name: "setup-cf"
 
-author: "%AUTHOR%"
+author: "ryohidaka"
 
-description: "%DESCRIPTION%"
+description: "Setup Cloudflare CLI (cf)"
 
 branding:
   color: green
