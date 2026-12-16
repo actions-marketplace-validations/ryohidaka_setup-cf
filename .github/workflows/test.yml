@@ -10,6 +10,7 @@ permissions:
   contents: read
 
 jobs:
+  # Runs the action with its default inputs.
   default:
     strategy:
       matrix:
@@ -21,3 +22,34 @@ jobs:
 
       - name: Run test action
         uses: "./"
+
+      - name: Check Node.js
+        shell: bash
+        run: node --version
+
+  # Runs the action with every input set, and checks that the requested versions are installed.
+  inputs:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      NODE_MAJOR: "24"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run test action
+        uses: "./"
+        with:
+          node-version: ${{ env.NODE_MAJOR }}
+
+      - name: Check Node.js version
+        shell: bash
+        run: |
+          actual="$(node --version)"
+          echo "node --version: $actual"
+          if [[ "$actual" != "v$NODE_MAJOR".* ]]; then
+            echo "::error::Expected Node.js $NODE_MAJOR.x, got $actual"
+            exit 1
+          fi
